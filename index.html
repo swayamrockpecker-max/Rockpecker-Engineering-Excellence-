@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROCKPECKER | Engineering Excellence &amp; Manufacturing Intelligence System</title>
+<meta name="claude:search" content="An engineering and manufacturing dashboard with 25 modules for drawing analysis, dimensions, GD&T, BOM, DFM, PFMEA, costing and RFQ. Upload PDF, STEP, STL, DXF or Excel files, view 3D models, and export to Excel.">
+<style>
+:root{--bg:#f4f3f1;--card:#fff;--ink:#1d1f23;--mut:#6b6f76;--line:#e3e0db;--brand:#a9322d;--red:#d62a1e;--yel:#f2b705;--side:#191a1d;--sideink:#d9d7d3;--ok:#1f8a54;--warn:#b7791f;--bad:#c0261d;--info:#2b6cb0;--soft:#faf8f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121316;--card:#1b1d21;--ink:#ecebe8;--mut:#9a9ea6;--line:#2e3137;--brand:#d0524a;--side:#0c0d0f;--ok:#4cc38a;--warn:#e0a63a;--bad:#f0685e;--info:#6ea8e8;--soft:#202328}}
+:root[data-theme=dark]{--bg:#121316;--card:#1b1d21;--ink:#ecebe8;--mut:#9a9ea6;--line:#2e3137;--brand:#d0524a;--side:#0c0d0f;--ok:#4cc38a;--warn:#e0a63a;--bad:#f0685e;--info:#6ea8e8;--soft:#202328}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{margin:0;line-height:1.25}h1{font-size:20px}h2{font-size:15px;margin-bottom:10px}h3{font-size:13px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px}button:hover{border-color:var(--brand)}button.pri{background:var(--brand);border-color:var(--brand);color:#fff}button:disabled{opacity:.5;cursor:default}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 9px;max-width:100%}textarea{width:100%;min-height:60px}
+:focus-visible{outline:2px solid var(--yel);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);color:var(--sideink);padding:0 0 20px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{background:#fff;padding:12px 18px;border-bottom:4px solid var(--brand)}.logo img{width:100%;display:block}
+aside h4{margin:16px 16px 4px;font-size:10px;letter-spacing:.12em;color:#8d8f94}
+aside a{display:flex;gap:8px;padding:5px 16px;color:inherit;text-decoration:none;border-left:3px solid transparent;font-size:13px}
+aside a:hover{background:#ffffff10}aside a.on{border-color:var(--yel);background:#ffffff18;color:#fff}aside a b{font-weight:400;color:#8d8f94;width:18px}aside a i{margin-left:auto;font-style:normal;font-size:11px;background:#ffffff1c;border-radius:9px;padding:0 6px}
+main{padding:18px 22px 60px;min-width:0}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}header .t{margin-right:auto}header small{color:var(--mut)}#menu{display:none}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.filters label{font-size:11px;color:var(--mut);display:flex;flex-direction:column}.filters select{min-width:120px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));margin-bottom:14px}.grid>.card{margin:0}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:10px;padding:10px 12px}.kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.kpi span{font-size:12px;color:var(--mut)}
+.scroll{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}td{max-width:280px;overflow:hidden;text-overflow:ellipsis}th{position:sticky;top:0;background:var(--soft);font-size:11.5px;color:var(--mut)}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}td.calc{background:#f2b70514;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;border-radius:5px;padding:0 6px;font-size:11px;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.info{color:var(--info)}.mut{color:var(--mut)}.ai{color:#8250df}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.note{border-left:4px solid var(--yel);background:var(--soft);padding:9px 12px;border-radius:6px;margin-bottom:12px}
+.empty{text-align:center;padding:34px 16px;color:var(--mut)}
+details summary{cursor:pointer;font-weight:600}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}.step{border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:118px;flex:1;background:var(--soft)}.step b{display:block;font-size:18px}.step small{color:var(--mut)}.arrow{align-self:center;color:var(--brand);font-weight:700}
+.hm{display:grid;gap:2px;font-size:11px;align-items:center;justify-items:stretch}.hm div{min-height:24px;display:flex;align-items:center;justify-content:center;border-radius:3px}.hm button{padding:0;border:0;min-height:24px;border-radius:3px;color:#111}
+.hbar{display:grid;grid-template-columns:minmax(80px,38%) 1fr 56px;gap:8px;align-items:center;font-size:12px;margin:4px 0}.hbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hbar i{display:block;height:12px;border-radius:3px;background:var(--brand)}
+#drawer{position:fixed;inset:0 0 0 auto;width:min(560px,100%);background:var(--card);border-left:1px solid var(--line);box-shadow:-10px 0 30px #0004;overflow:auto;padding:18px;z-index:20}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:9px}.form label{font-size:11.5px;color:var(--mut);display:flex;flex-direction:column}.form label.w{grid-column:1/-1}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center}.drop.over{border-color:var(--brand);background:var(--soft)}
+.pages{display:flex;flex-wrap:wrap;gap:8px}.pages label{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;font-size:12px}.pages canvas{display:block;width:130px;height:auto;background:#fff;cursor:zoom-in}
+#view3d{width:100%;height:460px;background:linear-gradient(#2b2e34,#15161a);border-radius:10px;touch-action:none;overflow:hidden}
+#zoom{position:fixed;inset:0;background:#000d;z-index:30;overflow:auto;padding:16px}#zoom canvas{background:#fff;max-width:none}
+#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:8px;z-index:40;max-width:92%}
+pre{white-space:pre-wrap;font-size:12px;background:var(--soft);padding:12px;border-radius:8px}
+@media(max-width:860px){#app{display:block}aside{position:fixed;z-index:25;width:260px;left:0;transform:translateX(-100%);transition:transform .2s}aside.open{transform:none}#menu{display:inline-block}main{padding:12px}.grid{grid-template-columns:1fr}.form{grid-template-columns:1fr}.arrow{display:none}}
+</style></head><body>
+<div id="app">
+<aside id="side"><div class="logo"><img src="logo.png" alt="Rockpecker"></div><nav id="nav"></nav></aside>
+<main>
+<header><button id="menu" aria-label="Open navigation">☰</button><div class="t"><h1 id="title">Engineering Excellence &amp; Manufacturing Intelligence</h1><small id="sub">ROCKPECKER</small></div>
+<small id="save" class="mut" aria-live="polite"></small><button id="theme" aria-label="Toggle light or dark">◐</button><button id="xall" class="pri">Export 25-sheet Excel</button></header>
+<div id="filters" class="filters"></div>
+<div id="view"></div>
+</main></div>
+<div id="drawer" hidden></div><div id="zoom" hidden></div><div id="toast" hidden role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="modules.js"></script>
+<script src="core.js"></script>
+<script src="files.js"></script>
+</body></html>
